@@ -1,0 +1,50 @@
+fetch_text_from_url:
+  description: >
+    Use the RetirementInsightTool to fetch and clean text content from the provided webpage URL.
+    Ignore the images in the webpage. The cleaned text will be used for further analysis.
+  expected_output: >
+    A cleaned and structured text extracted from the webpage at {url},
+    ready for analysis by other agents.  
+  agent: text_fetcher
+
+analyze_retirement_benefits:
+  description: >
+    Analyze the cleaned text fetched from the webpage URL regarding retirement benefits.
+    Extract key insights, important details, and provide a comprehensive summary of the retirement benefits information.
+  expected_output: >
+    A detailed analysis and summary of the retirement benefits information
+    extracted from the provided text.
+  agent: finance_analyst
+
+
+# apply_metrics:
+#   description: >
+#     Parse the provided Japanese financial report (.txt) and apply the verified methodology for {topic} metrics.
+#     Extract relevant values and compute the metrics accurately.
+#     Provide a detailed analysis including computed values, interpretation, and any notable insights or anomalies.
+#   expected_output: >
+#     A structured summary of extracted values and computed {topic} metrics,
+#     including interpretation and references to source data.
+#   agent: reporting_analyst
+#   tools: [FinancialTxtParser, MetricCalculator]
+#   inputs:
+#     file_path: data/nissan.plain.txt
+
+# answer_questions:
+#   description: >
+#     Answer user questions about the computed {topic} financial metrics using the parsed data and verified methodology.
+#     Use the results from the previous analysis to provide accurate, conversational responses.
+#   expected_output: >
+#     A clear, context-aware response that reflects the computed metric values and their implications.
+#   agent: reporting_analyst
+#   tools: [FinancialQATool]
+
+# create_action_plan:
+#   description: >
+#     Finalize the financial analysis and compile a summary report.
+#     Integrate the methodology, computed metrics, and key insights into a markdown report suitable for audit and review.
+#   expected_output: >
+#     A comprehensive markdown report summarizing the methodology, computed {topic} metrics,
+#     interpretations, and actionable recommendations.
+#   agent: reporting_analyst
+#   output_file: report.md
